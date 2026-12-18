@@ -1,3 +1,4 @@
+def url_repo= "https://github.com/rudyrsr/academy-back.git"
 pipeline{
     agent{label 'slave1'}
     tools{
@@ -13,7 +14,7 @@ pipeline{
         stage("Descargar Proyecto")
         {
             steps{
-                git credentialsId: 'cred_hub',branch:'develop', url:'https://github.com/rudyrsr/academy-back.git'
+                git credentialsId: 'cred_hub',branch:'develop', url:"${url_repo}"
             }
         }
         stage("Realizar build"){

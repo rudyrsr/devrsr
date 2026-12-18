@@ -1,3 +1,4 @@
+def url_repo= "https://github.com/rudyrsr/academy-front.git"
 pipeline{
     agent{label 'node_deploy'}
     stages{
@@ -9,7 +10,7 @@ pipeline{
         stage("Descargar Proyecto")
         {
             steps{
-                git credentialsId: 'cred_hub',branch:'develop', url:'https://github.com/rudyrsr/academy-front.git'
+                git credentialsId: 'cred_hub',branch:'develop', url:"${url_repo}"
             }
         }
         stage("Realizar build"){
