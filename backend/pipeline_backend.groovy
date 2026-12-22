@@ -12,6 +12,7 @@ pipeline{
     parameters{
         string defaultValue: 'develop', description: 'Colocar el branch a utilizar', name: 'BRANCH', trim: 'false'
         choice (name: 'SCAN_GRYPE', choices: ['YES','NO'], description: 'Seleccione YES si desea hace el scan de seguridad')
+        choice (name: 'SCAN_SONARQ', choices: ['NO','YES'], description: 'Seleccione YES si desea hace el scan con SonarQ')
     }
     stages{
         stage("Limpiar Espacio de trabajo"){
@@ -58,6 +59,7 @@ pipeline{
  
         }
         stage("Test con SonarQube"){
+            when {equals expected: 'YES', actual: SCAN_SONARQ}
             steps{
                 script{
                      sh "pwd"
