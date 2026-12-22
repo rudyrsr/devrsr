@@ -22,7 +22,7 @@ pipeline{
         stage("Descargar Proyecto")
         {
             steps{
-                git credentialsId: 'cred_hub',branch:'${params.BRANCH}', url:"${url_repo}"
+                git credentialsId: 'cred_hub',branch:"${params.BRANCH}", url:"${url_repo}"
             }
         }
         stage("Realizar build"){
